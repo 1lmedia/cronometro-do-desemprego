@@ -35,8 +35,22 @@
   @keyframes tick { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
   .tag { display: inline-block; margin-top: 38px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--pink2); font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
   h1 { font-size: clamp(38px, 9vw, 62px); line-height: 1.04; font-weight: 900; letter-spacing: -1px; margin: 20px 0 14px; }
-  h1 .p { background: linear-gradient(92deg, var(--pink), var(--pink2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  h1 .b { background: linear-gradient(92deg, var(--blue), var(--blue2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 .p { background: linear-gradient(92deg, var(--pink), var(--pink2), var(--pink)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradmove 5s linear infinite; }
+  h1 .b { background: linear-gradient(92deg, var(--blue), var(--blue2), var(--blue)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradmove 5s linear infinite reverse; }
+  @keyframes gradmove { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
+  body::before, body::after { content: ""; position: fixed; border-radius: 50%; filter: blur(90px); z-index: -1; pointer-events: none; }
+  body::before { width: 340px; height: 340px; background: rgba(255,93,162,.28); top: -80px; left: -80px; animation: drift1 13s ease-in-out infinite alternate; }
+  body::after { width: 380px; height: 380px; background: rgba(56,189,248,.22); bottom: -100px; right: -90px; animation: drift2 16s ease-in-out infinite alternate; }
+  @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(70px,50px) scale(1.15); } }
+  @keyframes drift2 { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-60px,-50px) scale(.95); } }
+  .box, .stat { transition: border-color .25s, box-shadow .25s, transform .25s; }
+  .box:hover, .stat:hover { border-color: rgba(255,93,162,.45); box-shadow: 0 0 22px rgba(255,93,162,.16), inset 0 0 18px rgba(56,189,248,.05); transform: translateY(-2px); }
+  .btn-main { animation: btnglow 2.6s ease-in-out infinite; }
+  @keyframes btnglow { 0%, 100% { box-shadow: 0 10px 34px rgba(255,93,162,.35); } 50% { box-shadow: 0 10px 48px rgba(255,93,162,.6); } }
+  .btn-second:hover { border-color: rgba(56,189,248,.7); box-shadow: 0 0 26px rgba(56,189,248,.25); }
+  .bar > div { position: relative; }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.vis { opacity: 1; transform: none; }
   .sub { color: var(--mut); font-size: 17px; line-height: 1.55; max-width: 480px; margin: 0 auto; }
   .count { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin: 34px 0 8px; }
   .box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 4px 13px; backdrop-filter: blur(6px); }
@@ -60,7 +74,8 @@
   button:active { transform: scale(.98); }
   .btn-main { background: linear-gradient(92deg, var(--pink), #ff7ac0); color: #fff; box-shadow: 0 10px 34px rgba(255,93,162,.35); }
   .btn-second { background: linear-gradient(92deg, rgba(56,189,248,.16), rgba(129,140,248,.16)); color: var(--txt); border: 1px solid rgba(56,189,248,.35); }
-  .msg { min-height: 28px; margin-top: 15px; font-size: 15.5px; line-height: 1.55; color: var(--pink2); }
+  .msg { display: none; max-width: 520px; margin: 16px auto 0; background: var(--card); border: 1px solid rgba(255,93,162,.35); border-radius: 16px; padding: 15px 18px; font-size: 15.5px; line-height: 1.55; color: var(--pink2); text-align: center; text-wrap: balance; box-shadow: 0 0 24px rgba(255,93,162,.12); }
+  .msg.show { display: block; animation: slideIn .45s both; }
   .dayline { margin-top: 14px; font-size: 16px; line-height: 1.6; color: #e8e8f4; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: none; text-align: left; }
   .livebar { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 18px; font-size: 12.5px; color: var(--mut); letter-spacing: .3px; flex-wrap: wrap; }
   .livebar b { color: var(--txt); font-variant-numeric: tabular-nums; }
@@ -114,13 +129,13 @@
   <div class="bar"><div id="fill"></div></div>
   <div class="barlabel" id="barlabel">Progresso rumo à liberdade: 0%</div>
 
-  <div class="stats">
+  <div class="stats reveal">
     <div class="stat"><b id="segundas">0</b>segundas-feiras de trabalho que ainda faltam</div>
     <div class="stat"><b id="cafes">0</b>cafés de escritório que você ainda vai tomar</div>
     <div class="stat"><b id="reunioes">0</b>reuniões que podiam ser um e-mail</div>
   </div>
 
-  <div class="section">
+  <div class="section reveal">
     <h2>Notícias do fim do emprego</h2>
     <p class="desc">Atualiza sozinho, direto das manchetes reais de IA. Cada notícia dessas é um dia a menos de trabalho no mundo.</p>
     <div class="livebar"><span class="dot"></span><span>AO VIVO · monitorando o fim do emprego · próxima manchete pode cair a qualquer momento · varredura em <b id="prox">10:00</b></span></div>
@@ -128,19 +143,19 @@
     <div class="news" id="news"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </div>
 
-  <div class="section">
+  <div class="section reveal">
     <button class="btn-main" id="demissao">PEDIR DEMISSÃO ANTECIPADA</button>
     <div class="msg" id="msg"></div>
   </div>
 
-  <div class="section">
+  <div class="section reveal">
     <h2>Simulador de vida em 2030</h2>
     <p class="desc">Aperta o botão e vê como vai ser um dia qualquer da sua nova vida.</p>
     <button class="btn-second" id="simula">SIMULAR UM DIA EM 2030</button>
     <div class="dayline" id="dayline"></div>
   </div>
 
-  <footer>
+  <footer class="reveal">
     <div>Feito por humanos que ainda têm emprego (por enquanto).</div>
     <h3>Criadores</h3>
     <div>Os culpados por esta página:</div>
@@ -201,8 +216,19 @@
   document.getElementById("demissao").addEventListener("click", function () {
     tentativas++;
     var m = negadas[Math.floor(Math.random() * negadas.length)];
-    document.getElementById("msg").textContent = m + " (Tentativas: " + tentativas + ". Todas negadas.)";
+    var el = document.getElementById("msg");
+    el.textContent = m + " (Tentativas: " + tentativas + ". Todas negadas.)";
+    el.classList.remove("show");
+    void el.offsetWidth;
+    el.classList.add("show");
   });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
 
   var profecias = [
     "IA resolve a hipótese de Riemann e pede demissão do próprio emprego de matemática",
