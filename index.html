@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contagem regressiva pro desemprego eterno</title>
+<meta name="description" content="Faltam poucos anos pra você ficar desempregado compulsoriamente pelo resto da vida e viver de renda básica universal.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #101418; color: #f2f5f3; padding: 28px 16px 48px; text-align: center; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .tag { display: inline-block; background: #ffd43b; color: #111; font-weight: 800; font-size: 12px; letter-spacing: 1px; padding: 6px 12px; border-radius: 999px; text-transform: uppercase; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 18px 0 8px; }
+  h1 .hl { color: #ffd43b; }
+  .sub { color: #aeb9c0; font-size: 16px; line-height: 1.5; }
+  .count { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 28px 0 6px; }
+  .box { background: #1a2129; border: 1px solid #2b3644; border-radius: 14px; min-width: 76px; padding: 14px 8px; }
+  .box .n { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .box .l { font-size: 11px; color: #8fa0ad; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+  .pra { font-size: 17px; line-height: 1.55; margin-top: 14px; }
+  .pra b { color: #ffd43b; }
+  .bar { background: #1a2129; border: 1px solid #2b3644; border-radius: 999px; height: 22px; margin: 26px 0 6px; overflow: hidden; }
+  .bar > div { background: linear-gradient(90deg, #ffd43b, #ff922b); height: 100%; width: 0%; transition: width .6s; }
+  .barlabel { font-size: 13px; color: #8fa0ad; }
+  .stats { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 26px 0 4px; }
+  .stat { background: #1a2129; border: 1px solid #2b3644; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.45; max-width: 190px; }
+  .stat b { display: block; font-size: 20px; color: #ffd43b; }
+  button { cursor: pointer; border: 0; border-radius: 12px; font-weight: 800; font-size: 16px; padding: 15px 22px; margin-top: 22px; }
+  .btn-main { background: #ffd43b; color: #111; width: 100%; }
+  .btn-second { background: #2b3644; color: #f2f5f3; width: 100%; }
+  .msg { min-height: 28px; margin-top: 14px; font-size: 16px; line-height: 1.5; color: #ffd43b; }
+  .dayline { margin-top: 12px; font-size: 16px; line-height: 1.6; color: #dfe8ee; background: #1a2129; border: 1px solid #2b3644; border-radius: 12px; padding: 14px; display: none; }
+  .section { margin-top: 40px; }
+  .section h2 { font-size: 20px; margin-bottom: 6px; }
+  .section p { color: #aeb9c0; font-size: 14px; line-height: 1.5; }
+  footer { margin-top: 52px; border-top: 1px solid #2b3644; padding-top: 22px; color: #8fa0ad; font-size: 14px; line-height: 1.6; }
+  footer a { display: inline-block; margin: 8px 5px 0; padding: 10px 18px; border-radius: 999px; background: #2b3644; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; }
+  .done { display: none; font-size: 24px; font-weight: 800; color: #ffd43b; line-height: 1.4; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Site oficial da sua futura demissão</span>
+  <h1>Contagem regressiva pro <span class="hl">desemprego eterno</span></h1>
+  <p class="sub">Os robôs estão chegando. A renda básica universal também. Falta só um pouquinho:</p>
+
+  <div class="count">
+    <div class="box"><div class="n" id="anos">0</div><div class="l">anos</div></div>
+    <div class="box"><div class="n" id="dias">0</div><div class="l">dias</div></div>
+    <div class="box"><div class="n" id="horas">0</div><div class="l">horas</div></div>
+    <div class="box"><div class="n" id="min">0</div><div class="l">min</div></div>
+    <div class="box"><div class="n" id="seg">0</div><div class="l">seg</div></div>
+  </div>
+
+  <p class="pra">pra você ficar <b>desempregado compulsoriamente pelo resto da vida</b> e viver de <b>renda básica universal</b>.</p>
+
+  <div class="done" id="done">PARABÉNS. Você está oficialmente desempregado para sempre. A renda básica cai dia 5.</div>
+
+  <div class="bar"><div id="fill"></div></div>
+  <div class="barlabel" id="barlabel">Progresso rumo à liberdade: 0%</div>
+
+  <div class="stats">
+    <div class="stat"><b id="segundas">0</b>segundas-feiras de trabalho que ainda faltam</div>
+    <div class="stat"><b id="cafes">0</b>cafés de escritório que você ainda vai tomar</div>
+    <div class="stat"><b id="reunioes">0</b>reuniões que podiam ser um e-mail</div>
+  </div>
+
+  <div class="section">
+    <button class="btn-main" id="demissao">PEDIR DEMISSÃO ANTECIPADA</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="section">
+    <h2>Simulador de vida em 2030</h2>
+    <p>Aperta o botão e vê como vai ser um dia qualquer da sua nova vida.</p>
+    <button class="btn-second" id="simula">SIMULAR UM DIA EM 2030</button>
+    <div class="dayline" id="dayline"></div>
+  </div>
+
+  <footer>
+    <div>Feito por um humano que ainda tem emprego (por enquanto).</div>
+    <div>Conheça o autor:</div>
+    <a href="https://instagram.com/vitortimoteoprofile" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.linkedin.com/in/vitortimoteoreal" target="_blank" rel="noopener">LinkedIn</a>
+    <div style="margin-top:14px; font-size:12px;">Este site é uma piada. Qualquer semelhança com o seu futuro é mera previsão.</div>
+  </footer>
+</div>
+
+<script>
+  var TARGET = new Date("2030-01-01T00:00:00-03:00").getTime();
+  var START = new Date("2026-12-31T00:00:00-03:00").getTime();
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var now = Date.now();
+    var diff = TARGET - now;
+    if (diff <= 0) {
+      document.getElementById("done").style.display = "block";
+      diff = 0;
+    }
+    var s = Math.floor(diff / 1000);
+    var anos = Math.floor(s / 31557600);
+    var rest = s - anos * 31557600;
+    var dias = Math.floor(rest / 86400); rest -= dias * 86400;
+    var horas = Math.floor(rest / 3600); rest -= horas * 3600;
+    var min = Math.floor(rest / 60);
+    var seg = rest - min * 60;
+    document.getElementById("anos").textContent = anos;
+    document.getElementById("dias").textContent = dias;
+    document.getElementById("horas").textContent = pad(horas);
+    document.getElementById("min").textContent = pad(min);
+    document.getElementById("seg").textContent = pad(seg);
+    var pct = Math.min(100, Math.max(0, (now - START) / (TARGET - START) * 100));
+    document.getElementById("fill").style.width = pct.toFixed(4) + "%";
+    document.getElementById("barlabel").textContent = "Progresso rumo à liberdade: " + pct.toFixed(4) + "% (aguenta firme)";
+    var diasTotais = Math.ceil(diff / 86400000);
+    document.getElementById("segundas").textContent = Math.ceil(diasTotais / 7).toLocaleString("pt-BR");
+    document.getElementById("cafes").textContent = (diasTotais * 2).toLocaleString("pt-BR");
+    document.getElementById("reunioes").textContent = Math.ceil(diasTotais / 7 * 3).toLocaleString("pt-BR");
+  }
+  tick(); setInterval(tick, 1000);
+
+  var negadas = [
+    "Pedido negado. O robô ainda não terminou de aprender o seu serviço.",
+    "Erro 403: desemprego proibido antes de 2030.",
+    "Seu chefe (um algoritmo) recusou. Ele disse que você ainda é útil.",
+    "Demissão em análise. Tempo estimado de espera: o resto da contagem.",
+    "Negado. A renda básica universal ainda está em fase de testes com políticos.",
+    "O sistema informa: continue fingindo que a reunião era importante.",
+    "Pedido recebido e ignorado com sucesso. Tente de novo amanhã."
+  ];
+  var tentativas = 0;
+  document.getElementById("demissao").addEventListener("click", function () {
+    tentativas++;
+    var m = negadas[Math.floor(Math.random() * negadas.length)];
+    document.getElementById("msg").textContent = m + " (Tentativas: " + tentativas + ". Todas negadas.)";
+  });
+
+  var dias2030 = [
+    "11h00: você acorda. Sem despertador, porque despertador agora é problema do robô.",
+    "11h05: confere se a renda básica caiu. Caiu. Ela sempre cai. Quem paga é a IA.",
+    "12h30: almoço demorado. Sobremesa inclusa. O garçom é um robô e não julga.",
+    "14h00: cochilo estratégico. Antigamente chamavam de preguiça. Hoje chamam de qualidade de vida.",
+    "16h00: você abre o notebook por nostalgia e fecha em 4 minutos. Foi o suficiente.",
+    "18h00: happy hour com outros desempregados eternos. Todo mundo paga com o mesmo dinheiro do governo.",
+    "21h00: maratona de série. Amanhã tem mais. E depois de amanhã também. Para sempre.",
+    "09h00: você acorda cedo por engano, ri, e volta a dormir até as 11h.",
+    "15h00: aula de qualquer coisa inútil e maravilhosa. Cerâmica, talvez. Só pelo prazer.",
+    "10h30: café da manhã na varanda, lendo notícia sobre robôs reclamando de excesso de trabalho."
+  ];
+  document.getElementById("simula").addEventListener("click", function () {
+    var d = dias2030[Math.floor(Math.random() * dias2030.length)];
+    var el = document.getElementById("dayline");
+    el.style.display = "block";
+    el.textContent = d;
+  });
+</script>
+</body>
+</html>
