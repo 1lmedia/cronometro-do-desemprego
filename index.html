@@ -62,12 +62,25 @@
   .btn-second { background: linear-gradient(92deg, rgba(56,189,248,.16), rgba(129,140,248,.16)); color: var(--txt); border: 1px solid rgba(56,189,248,.35); }
   .msg { min-height: 28px; margin-top: 15px; font-size: 15.5px; line-height: 1.55; color: var(--pink2); }
   .dayline { margin-top: 14px; font-size: 16px; line-height: 1.6; color: #e8e8f4; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: none; text-align: left; }
-  .news { text-align: left; margin-top: 18px; }
-  .news a.item { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; color: var(--txt); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .livebar { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 18px; font-size: 12.5px; color: var(--mut); letter-spacing: .3px; flex-wrap: wrap; }
+  .livebar b { color: var(--txt); font-variant-numeric: tabular-nums; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #ff3b5c; flex: 0 0 9px; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,59,92,.55); } 70% { box-shadow: 0 0 0 9px rgba(255,59,92,0); } 100% { box-shadow: 0 0 0 0 rgba(255,59,92,0); } }
+  .scan { height: 3px; border-radius: 99px; background: rgba(255,255,255,.06); overflow: hidden; margin-top: 12px; display: none; }
+  .scan > div { height: 100%; width: 40%; border-radius: 99px; background: linear-gradient(90deg, var(--pink), var(--blue)); animation: scanmove 1.1s linear infinite; }
+  @keyframes scanmove { 0% { transform: translateX(-110%); } 100% { transform: translateX(280%); } }
+  .news { text-align: left; margin-top: 16px; }
+  .news a.item { display: flex; gap: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; color: var(--txt); text-decoration: none; transition: border-color .15s, transform .15s; animation: slideIn .5s both; }
   .news a.item:hover { border-color: rgba(255,93,162,.5); transform: translateY(-1px); }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .thumb { flex: 0 0 76px; min-height: 76px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; color: rgba(255,255,255,.95); text-shadow: 0 2px 10px rgba(0,0,0,.35); position: relative; overflow: hidden; }
+  .thumb::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.22) 1px, transparent 1.4px); background-size: 11px 11px; opacity: .5; }
+  .news .body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
   .news .t { font-size: 15px; line-height: 1.5; font-weight: 700; }
   .news .m { font-size: 12px; color: var(--mut); margin-top: 5px; }
   .news .profecia { color: var(--pink2); }
+  .skel { height: 100px; border-radius: 16px; border: 1px solid var(--line); margin-bottom: 10px; background: linear-gradient(100deg, rgba(255,255,255,.03) 40%, rgba(255,255,255,.10) 50%, rgba(255,255,255,.03) 60%); background-size: 200% 100%; animation: shimmer 1.3s infinite; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
   footer { margin-top: 60px; border-top: 1px solid var(--line); padding-top: 26px; color: var(--mut); font-size: 14px; line-height: 1.6; }
   footer h3 { color: var(--txt); font-size: 19px; font-weight: 900; margin: 16px 0 2px; }
   footer a { display: inline-block; margin: 10px 5px 0; padding: 11px 19px; border-radius: 999px; background: linear-gradient(92deg, rgba(255,93,162,.18), rgba(56,189,248,.18)); border: 1px solid var(--line); color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; }
@@ -110,7 +123,9 @@
   <div class="section">
     <h2>Notícias do fim do emprego</h2>
     <p class="desc">Atualiza sozinho, direto das manchetes reais de IA. Cada notícia dessas é um dia a menos de trabalho no mundo.</p>
-    <div class="news" id="news"><p style="color:#9b9bb0; font-size:14px;">Carregando o apocalipse...</p></div>
+    <div class="livebar"><span class="dot"></span><span>AO VIVO · monitorando o fim do emprego · próxima manchete pode cair a qualquer momento · varredura em <b id="prox">10:00</b></span></div>
+    <div class="scan" id="scan"><div></div></div>
+    <div class="news" id="news"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </div>
 
   <div class="section">
@@ -139,6 +154,7 @@
 <script>
   var TARGET = new Date("2030-01-01T00:00:00-03:00").getTime();
   var START = new Date("2026-12-31T00:00:00-03:00").getTime();
+  var proximaVarredura = Date.now() + 600000;
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function tick() {
     var now = Date.now();
@@ -166,6 +182,9 @@
     document.getElementById("segundas").textContent = Math.ceil(diasTotais / 7).toLocaleString("pt-BR");
     document.getElementById("cafes").textContent = (diasTotais * 2).toLocaleString("pt-BR");
     document.getElementById("reunioes").textContent = Math.ceil(diasTotais / 7 * 3).toLocaleString("pt-BR");
+    var falta = Math.max(0, Math.floor((proximaVarredura - now) / 1000));
+    document.getElementById("prox").textContent = pad(Math.floor(falta / 60)) + ":" + pad(falta % 60);
+    if (falta <= 0) carregaNoticias();
   }
   tick(); setInterval(tick, 1000);
 
@@ -202,39 +221,63 @@
   function dominio(url) {
     try { return new URL(url).hostname.replace("www.", ""); } catch (e) { return "internet"; }
   }
+  var grads = [
+    "linear-gradient(135deg,#ff5da2,#ff8ac2)",
+    "linear-gradient(135deg,#38bdf8,#818cf8)",
+    "linear-gradient(135deg,#818cf8,#ff5da2)",
+    "linear-gradient(135deg,#0ea5e9,#ff5da2)"
+  ];
+  var glyphs = ["⚡", "✦", "◉", "▲", "◆", "⬢", "✚", "⌁"];
+  function montaThumb(idx, seedTxt) {
+    var th = document.createElement("div");
+    th.className = "thumb";
+    var h = 0;
+    for (var i = 0; i < seedTxt.length; i++) h = (h * 31 + seedTxt.charCodeAt(i)) >>> 0;
+    th.style.background = grads[h % grads.length];
+    th.textContent = glyphs[h % glyphs.length];
+    th.style.animationDelay = (idx * 0.07) + "s";
+    return th;
+  }
+  function montaItem(idx, titulo, meta, href, profecia) {
+    var a = document.createElement("a");
+    a.className = "item";
+    a.style.animationDelay = (idx * 0.07) + "s";
+    if (href) { a.href = href; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.href = "#"; a.addEventListener("click", function (e) { e.preventDefault(); }); }
+    var body = document.createElement("div"); body.className = "body";
+    var t = document.createElement("div"); t.className = "t" + (profecia ? " profecia" : ""); t.textContent = titulo;
+    var m = document.createElement("div"); m.className = "m"; m.textContent = meta;
+    body.appendChild(t); body.appendChild(m);
+    a.appendChild(montaThumb(idx, titulo));
+    a.appendChild(body);
+    return a;
+  }
   function carregaNoticias() {
+    document.getElementById("scan").style.display = "block";
     var url = "https://hn.algolia.com/api/v1/search_by_date?query=artificial%20intelligence&tags=story&hitsPerPage=30";
     fetch(url).then(function (r) { return r.json(); }).then(function (data) {
       var hits = (data.hits || []).filter(function (h) { return h.title && h.url; }).slice(0, 8);
       var box = document.getElementById("news");
       if (!hits.length) throw new Error("vazio");
       box.innerHTML = "";
-      hits.forEach(function (h) {
-        var a = document.createElement("a");
-        a.className = "item"; a.href = h.url; a.target = "_blank"; a.rel = "noopener";
-        var t = document.createElement("div"); t.className = "t"; t.textContent = h.title;
-        var m = document.createElement("div"); m.className = "m";
-        m.textContent = dominio(h.url) + " · " + tempoAtras(new Date(h.created_at).getTime());
-        a.appendChild(t); a.appendChild(m); box.appendChild(a);
+      hits.forEach(function (h, i) {
+        box.appendChild(montaItem(i, h.title, dominio(h.url) + " · " + tempoAtras(new Date(h.created_at).getTime()), h.url, false));
       });
       var manchetes = hits.map(function (h) { return h.title; }).concat(profecias);
       document.getElementById("ticker").textContent = "+++ ÚLTIMAS DO FIM DO EMPREGO +++ " + manchetes.join(" +++ ") + " +++ ";
     }).catch(function () {
       var box = document.getElementById("news");
       box.innerHTML = "";
-      profecias.forEach(function (p) {
-        var d = document.createElement("a");
-        d.className = "item"; d.href = "#";
-        d.addEventListener("click", function (e) { e.preventDefault(); });
-        var t = document.createElement("div"); t.className = "t profecia"; t.textContent = p;
-        var m = document.createElement("div"); m.className = "m"; m.textContent = "profecia · ainda não aconteceu (ainda)";
-        d.appendChild(t); d.appendChild(m); box.appendChild(d);
+      profecias.forEach(function (p, i) {
+        box.appendChild(montaItem(i, p, "profecia · ainda não aconteceu (ainda)", null, true));
       });
       document.getElementById("ticker").textContent = "+++ ÚLTIMAS DO FIM DO EMPREGO +++ " + profecias.join(" +++ ") + " +++ ";
+    }).finally(function () {
+      document.getElementById("scan").style.display = "none";
+      proximaVarredura = Date.now() + 600000;
     });
   }
   carregaNoticias();
-  setInterval(carregaNoticias, 600000);
 
   var dias2030 = [
     "11h00: você acorda. Sem despertador, porque despertador agora é problema do robô.",
