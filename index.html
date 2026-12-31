@@ -61,14 +61,9 @@
   .pra { font-size: 17px; line-height: 1.6; margin-top: 18px; color: #d9d9e6; }
   .datechip { display: inline-block; margin-top: 20px; padding: 11px 20px; border-radius: 999px; font-size: 15px; color: var(--mut); background: var(--card); border: 1px solid var(--line); }
   .datechip b { color: var(--txt); font-size: 16px; }
-  a.tweet { display: block; max-width: 480px; margin: 20px auto 0; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; text-decoration: none; color: var(--txt); transition: border-color .2s, box-shadow .2s; }
-  a.tweet:hover { border-color: rgba(56,189,248,.55); box-shadow: 0 0 26px rgba(56,189,248,.16); }
-  .tweet .head { display: flex; gap: 11px; align-items: center; }
-  .tweet .avatar { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue2)); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 19px; color: #fff; }
-  .tweet .name { font-weight: 800; font-size: 15px; }
-  .tweet .handle { color: var(--mut); font-size: 13px; }
-  .tweet .text { margin-top: 11px; font-size: 16.5px; line-height: 1.5; }
-  .tweet .text span { color: var(--blue); }
+  .tweetwrap { max-width: 480px; margin: 20px auto 0; }
+  .tweetwrap blockquote.twitter-tweet { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; text-align: left; font-size: 15.5px; line-height: 1.55; color: var(--txt); }
+  .tweetwrap blockquote.twitter-tweet a { color: var(--blue); }
   .tl { text-align: left; max-width: 520px; margin: 26px auto 0; position: relative; }
   .tl::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--blue), var(--pink)); border-radius: 2px; opacity: .55; }
   .tl .ev { position: relative; padding: 0 0 17px 26px; }
@@ -161,16 +156,10 @@
   <div class="section reveal">
     <h2>Como é que a gente veio parar aqui</h2>
     <p class="desc">Tudo começou com um tuíte. Um tuíte, companheiro. Sem festa, sem aviso, sem vaselina.</p>
-    <a class="tweet" href="https://x.com/sama/status/1598038815599661056" target="_blank" rel="noopener">
-      <div class="head">
-        <div class="avatar">S</div>
-        <div>
-          <div class="name">Sam Altman</div>
-          <div class="handle">@sama · 30 de nov de 2022</div>
-        </div>
-      </div>
-      <div class="text">today we launched ChatGPT. try talking with it here: <span>chat.openai.com</span></div>
-    </a>
+    <div class="tweetwrap">
+      <blockquote class="twitter-tweet" data-theme="dark" data-lang="pt" data-align="center"><p lang="en" dir="ltr">today we launched ChatGPT. try talking with it here: chat.openai.com</p>&mdash; Sam Altman (@sama) <a href="https://twitter.com/sama/status/1598038815599661056?ref_src=twsrc%5Etfw">30 de novembro de 2022</a></blockquote>
+      <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    </div>
     <p class="desc" style="margin-top:14px;">Cinco dias depois: 1 milhão de usuários. E ninguém, absolutamente ninguém, percebeu que era o começo do fim.</p>
 
     <div class="tl">
