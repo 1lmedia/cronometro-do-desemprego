@@ -73,6 +73,14 @@
   .tl .ev p { color: #d9d9e6; font-size: 15px; line-height: 1.55; margin-top: 2px; }
   .story { max-width: 560px; margin: 20px auto 0; text-align: left; font-size: 16px; line-height: 1.72; color: #dfe3ee; }
   .story p { margin-bottom: 13px; }
+  .article { max-width: 620px; margin: 22px auto 0; text-align: left; font-size: 16.5px; line-height: 1.75; color: #dfe3ee; }
+  .article p { margin-bottom: 15px; }
+  .article h3 { font-size: 19px; font-weight: 800; color: var(--txt); margin: 30px 0 10px; letter-spacing: -.2px; }
+  .article figure { margin: 24px 0; }
+  .article figure img { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
+  .article figcaption { font-size: 12.5px; line-height: 1.55; color: var(--mut); margin-top: 8px; }
+  .article figcaption a { color: var(--blue); text-decoration: none; }
+  .article .fonte { font-size: 12.5px; color: var(--mut); }
   .tl { max-width: 560px; }
   .letter { max-width: 520px; margin: 26px auto 0; text-align: left; font-size: 16.5px; line-height: 1.65; color: #e8e8f4; }
   .letter p { margin-bottom: 14px; }
@@ -159,27 +167,51 @@
   <div class="section reveal">
     <h2>Como é que a gente veio parar aqui</h2>
     <p class="desc">Em 30 de novembro de 2022, um tuíte colocou no ar a tecnologia que está reescrevendo o mercado de trabalho. Esta é a história, com datas e fatos.</p>
-    <div class="tweetwrap">
-      <blockquote class="twitter-tweet" data-theme="dark" data-lang="pt" data-align="center"><p lang="en" dir="ltr">today we launched ChatGPT. try talking with it here: chat.openai.com</p>&mdash; Sam Altman (@sama) <a href="https://twitter.com/sama/status/1598038815599661056?ref_src=twsrc%5Etfw">30 de novembro de 2022</a></blockquote>
-      <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-    </div>
-    <div class="story">
-      <p>Em 30 de novembro de 2022, a OpenAI colocou no ar um chatbot gratuito e chamou aquilo de prévia de pesquisa. Não teve evento, não teve comercial, não teve palco. Teve um tuíte curto do CEO, Sam Altman, e um link. O ChatGPT era, por dentro, o modelo GPT-3.5 ajustado para conversar. Por fora, era só uma caixinha de texto: qualquer pessoa podia digitar uma pergunta e receber de volta um texto com cara de escrito por gente. Redação, código, poema, planilha, resumo, carta de demissão.</p>
-      <p>O que aconteceu depois entrou para a história da tecnologia. Em cinco dias, 1 milhão de usuários. Em dois meses, 100 milhões, o crescimento mais rápido já registrado por um produto de consumo, segundo estudo do banco UBS. Nenhum aplicativo, rede social ou aparelho tinha chegado tão longe, tão rápido. E aquilo era só o começo.</p>
-    </div>
+    <div class="article">
+      <p>Era para ser só uma prévia de pesquisa. Em 30 de novembro de 2022, a OpenAI colocou no ar um chatbot gratuito, sem evento, sem comercial e sem palco. O anúncio coube em um tuíte curto do CEO, Sam Altman, com um link. Por dentro, o ChatGPT era o modelo GPT-3.5 ajustado para conversar. Por fora, era apenas uma caixinha de texto: qualquer pessoa digitava uma pergunta e recebia de volta um texto com cara de escrito por gente. Redação, código, poema, planilha, resumo, e-mail difícil, carta de demissão.</p>
+      <p>O que aconteceu em seguida entrou para a história da tecnologia. Em cinco dias, o ChatGPT passou de 1 milhão de usuários. Em dois meses, chegou a 100 milhões, o crescimento mais rápido já registrado por um produto de consumo, segundo estudo do banco UBS. Para efeito de comparação, o Instagram levou mais de dois meses para alcançar o primeiro milhão, e a Netflix, cerca de três anos e meio. Nenhum aplicativo, rede social ou aparelho tinha ido tão longe, tão rápido. E aquilo era só o começo.</p>
 
-    <div class="tl">
-      <div class="ev"><div class="y">DEZ 2022 · 1 MILHÃO EM 5 DIAS</div><p>Altman anuncia que o ChatGPT passou de 1 milhão de usuários em cinco dias. Para comparar: o Instagram levou mais de dois meses para chegar ao mesmo número, e a Netflix, cerca de três anos e meio. O mundo entendeu que não era um brinquedo: era uma nova forma de usar o computador.</p></div>
-      <div class="ev"><div class="y">JAN 2023 · MICROSOFT APOSTA US$ 10 BILHÕES</div><p>A Microsoft anuncia um investimento de US$ 10 bilhões na OpenAI e começa a embutir a tecnologia no Windows, no Office e no buscador Bing. A inteligência artificial deixa de ser experimento de laboratório e vira estratégia oficial das maiores empresas do planeta.</p></div>
-      <div class="ev"><div class="y">MAR 2023 · GPT-4</div><p>A OpenAI lança o GPT-4, muito mais capaz que a versão original do ChatGPT. Nos testes divulgados pela empresa, ele fica entre os 10% melhores no exame da ordem dos advogados dos Estados Unidos e tem bom desempenho em provas de medicina, matemática e programação. A máquina não só conversava: começava a passar nas provas que credenciam as profissões humanas.</p></div>
-      <div class="ev"><div class="y">MAI A SET 2023 · HOLLYWOOD PARA</div><p>Roteiristas e atores de Hollywood entram em greve, e a inteligência artificial é um dos pontos centrais da disputa: a categoria exigia limites para o uso de IA em roteiros e na imagem dos atores. Foi a primeira grande greve da era da IA. O acordo final criou regras, mas a tecnologia seguiu avançando.</p></div>
-      <div class="ev"><div class="y">FEV 2024 · SORA</div><p>A OpenAI apresenta o Sora, que transforma uma frase em vídeo realista de até um minuto. Ator, câmera, cenário e edição, gerados por um comando de texto. No fim de 2024, a ferramenta é liberada para o público, e a produção de vídeo nunca mais foi a mesma.</p></div>
-      <div class="ev"><div class="y">OUT 2024 · NOBEL</div><p>O Prêmio Nobel de Química vai para os criadores do AlphaFold, sistema de IA do Google DeepMind que resolveu o problema de prever a estrutura das proteínas, e o Nobel de Física vai para Geoffrey Hinton e John Hopfield, pioneiros das redes neurais. A IA já não estava só nos aplicativos: estava no topo da ciência mundial.</p></div>
-      <div class="ev"><div class="y">JAN 2025 · DEEPSEEK</div><p>A empresa chinesa DeepSeek lança um modelo avançado treinado com uma fração do custo dos concorrentes americanos. Em um único dia, a Nvidia, fabricante dos chips que movem a IA, perde cerca de US$ 589 bilhões em valor de mercado, a maior queda diária já registrada por uma empresa. A corrida vira também uma disputa entre países.</p></div>
-      <div class="ev"><div class="y">2025 · OS AGENTES</div><p>A IA muda de fase: em vez de apenas responder perguntas, ela passa a executar tarefas inteiras. Agentes navegam em sites, escrevem e testam código, atendem clientes e operam programas por horas, com pouca supervisão. Empresas começam a redesenhar equipes inteiras, e as vagas de entrada, justamente as primeiras da carreira, estão entre as mais atingidas.</p></div>
-      <div class="ev"><div class="y">2025 · O DEBATE DO EMPREGO</div><p>O Fundo Monetário Internacional estima que cerca de 40% dos empregos do mundo estão expostos à inteligência artificial. O Fórum Econômico Mundial projeta 92 milhões de postos deslocados até 2030 e, ao mesmo tempo, a criação de 170 milhões de novos. Os números variam conforme o estudo, mas a direção é uma só: o trabalho vai mudar profundamente, e depressa.</p></div>
-      <div class="ev"><div class="y">2026 · VOCÊ ESTÁ AQUI</div><p>A IA escreve, programa, desenha, dubla, atende, vende e dirige. A cada mês, uma profissão nova descobre que a máquina aprendeu a fazer uma parte do seu trabalho. Este cronômetro marca o restante do caminho.</p></div>
-      <div class="ev"><div class="y">1º JAN 2030 · A DATA</div><p>Ninguém sabe o dia exato em que a automação toma a maioria dos empregos, e previsão séria não funciona assim. Este site escolheu 1º de janeiro de 2030 como marco: o ponto em que, nas projeções mais agressivas, tanta coisa já foi automatizada que a renda básica universal deixa de ser ideia de campanha e vira política pública. Até lá, o relógio segue correndo.</p></div>
+      <div class="tweetwrap">
+        <blockquote class="twitter-tweet" data-theme="dark" data-lang="pt" data-align="center"><p lang="en" dir="ltr">today we launched ChatGPT. try talking with it here: chat.openai.com</p>&mdash; Sam Altman (@sama) <a href="https://twitter.com/sama/status/1598038815599661056?ref_src=twsrc%5Etfw">30 de novembro de 2022</a></blockquote>
+        <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+      </div>
+      <p class="fonte">O tuíte original do lançamento, em 30 de novembro de 2022. É o marco zero deste cronômetro.</p>
+
+      <h3>A aposta das gigantes</h3>
+      <p>Em janeiro de 2023, a Microsoft anunciou um investimento de US$ 10 bilhões na OpenAI e começou a embutir a tecnologia no Windows, no Office e no buscador Bing. Google, Meta, Amazon e uma fila de startups entraram na corrida com seus próprios modelos. Em março, a OpenAI lançou o GPT-4, um salto claro de capacidade: nos testes divulgados pela empresa, ele ficou entre os 10% melhores no exame da ordem dos advogados dos Estados Unidos e teve bom desempenho em provas de medicina, matemática e programação. A máquina não só conversava. Ela começava a passar nas provas que credenciam as profissões humanas.</p>
+
+      <h3>A primeira greve</h3>
+      <p>A primeira reação organizada veio de Hollywood. Em maio de 2023, os roteiristas entraram em greve, e em julho os atores se juntaram a eles. A inteligência artificial estava no centro da disputa: as categorias exigiam limites para o uso de IA na escrita de roteiros e na exploração digital da imagem dos atores. A paralisação durou meses, interrompeu produções no mundo inteiro e terminou com regras escritas em contrato. Foi a primeira grande greve da era da IA, e um sinal do que viria: a discussão tinha saído dos laboratórios e chegado à mesa de negociação trabalhista.</p>
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/AI_Protest_Sign_2023_WGA_Strike.jpg" alt="Manifestante da greve dos roteiristas de 2023 com cartaz contra a substituição de roteiristas por inteligência artificial" loading="lazy">
+        <figcaption>Manifestante em Universal City, Califórnia, em maio de 2023, com um cartaz contra a proposta dos estúdios de substituir roteiristas por IA. Foto: David James Henry, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:AI_Protest_Sign_2023_WGA_Strike.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption>
+      </figure>
+
+      <h3>A máquina aprende a ver</h3>
+      <p>Em fevereiro de 2024, a OpenAI apresentou o Sora, capaz de transformar uma frase em vídeo realista de até um minuto: ator, câmera, cenário e edição gerados por um comando de texto. No mesmo ano, os modelos se tornaram multimodais de vez, enxergando imagens, ouvindo áudio e respondendo por voz em tempo real. Cada nova versão apagava um pouco mais a fronteira entre o que só humanos faziam e o que a máquina passou a fazer.</p>
+
+      <h3>O Nobel</h3>
+      <p>Em outubro de 2024, a inteligência artificial chegou ao topo da ciência. O Prêmio Nobel de Química foi para os criadores do AlphaFold, sistema do Google DeepMind que resolveu um problema de 50 anos da biologia, prever a estrutura tridimensional das proteínas, e o Nobel de Física foi para Geoffrey Hinton e John Hopfield, pioneiros das redes neurais. A tecnologia que tinha nascido em um chatbot gratuito estava, dois anos depois, no palco mais tradicional da ciência mundial.</p>
+      <figure>
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/AlphaFold_2.png/960px-AlphaFold_2.png" alt="Gráfico de desempenho e previsões de estruturas de proteínas do AlphaFold 2" loading="lazy">
+        <figcaption>Desempenho e previsões do AlphaFold 2, o sistema que rendeu o Nobel de Química de 2024. Fonte: Jumper et al., revista Nature (2021), via <a href="https://commons.wikimedia.org/wiki/File:AlphaFold_2.png" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption>
+      </figure>
+
+      <h3>A corrida vira geopolítica</h3>
+      <p>Em janeiro de 2025, a chinesa DeepSeek lançou um modelo avançado treinado com uma fração do custo dos concorrentes americanos. Em um único dia, a Nvidia, fabricante dos chips que movem a IA, perdeu cerca de US$ 589 bilhões em valor de mercado, a maior queda diária já registrada por uma empresa na história. O episódio deixou claro que a corrida não era mais só entre empresas: era uma disputa entre países, travada com chips, energia e centenas de bilhões de dólares em data centers.</p>
+
+      <h3>De responder a executar</h3>
+      <p>A fase seguinte mudou a natureza da ferramenta. Em 2025, a IA deixou de apenas responder perguntas e passou a executar tarefas inteiras: os chamados agentes navegam em sites, escrevem e testam código, atendem clientes, montam relatórios e operam programas por horas, com pouca supervisão humana. Nas ruas, carros sem motorista da Waymo passaram a fazer centenas de milhares de corridas pagas por semana nos Estados Unidos. O motorista, o atendente, o programador júnior e o assistente começaram a dividir a função com um software.</p>
+      <figure>
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Waymo_Jaguar_I-Pace_Interior_In_Motion.jpg/960px-Waymo_Jaguar_I-Pace_Interior_In_Motion.jpg" alt="Interior de um robotáxi da Waymo circulando sem motorista por São Francisco" loading="lazy">
+        <figcaption>Interior de um robotáxi da Waymo circulando por São Francisco, nos Estados Unidos, sem ninguém ao volante, em 2025. Foto: 9yz, via <a href="https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_Interior_In_Motion.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption>
+      </figure>
+
+      <h3>E o emprego?</h3>
+      <p>Os números do debate são grandes em todas as direções. O Fundo Monetário Internacional estima que cerca de 40% dos empregos do mundo estão expostos à inteligência artificial. O Fórum Econômico Mundial projeta 92 milhões de postos deslocados até 2030 e, ao mesmo tempo, a criação de 170 milhões de novos. Os otimistas lembram que toda revolução tecnológica destruiu funções e criou outras. Os pessimistas respondem que, desta vez, a velocidade é diferente, e que as vagas de entrada, justamente as primeiras da carreira, estão entre as mais atingidas. O que nenhum dos lados contesta é a direção: o trabalho vai mudar profundamente, e depressa.</p>
+
+      <h3>Por que 2030</h3>
+      <p>Ninguém sabe o dia exato em que a automação toma a maioria dos empregos, e previsão séria não funciona assim. Este site escolheu 1º de janeiro de 2030 como marco: o ponto em que, nas projeções mais agressivas, tanta coisa já foi automatizada que a renda básica universal deixa de ser ideia de campanha e vira política pública. Não é fantasia distante: programas de renda básica já foram testados em vários países, e o próprio Sam Altman financia um dos maiores estudos sobre o tema. Até lá, o relógio no topo desta página segue correndo.</p>
     </div>
 
     <div class="letter">
