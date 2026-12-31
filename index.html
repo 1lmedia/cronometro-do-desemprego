@@ -3,56 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contagem regressiva pro desemprego eterno</title>
+<title>Cronômetro do Desemprego Eterno</title>
 <meta name="description" content="Faltam poucos anos pra você ficar desempregado compulsoriamente pelo resto da vida e viver de renda básica universal.">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #101418; color: #f2f5f3; padding: 28px 16px 48px; text-align: center; }
-  .wrap { max-width: 640px; margin: 0 auto; }
-  .tag { display: inline-block; background: #ffd43b; color: #111; font-weight: 800; font-size: 12px; letter-spacing: 1px; padding: 6px 12px; border-radius: 999px; text-transform: uppercase; }
-  h1 { font-size: 34px; line-height: 1.15; margin: 18px 0 8px; }
-  h1 .hl { color: #ffd43b; }
-  .sub { color: #aeb9c0; font-size: 16px; line-height: 1.5; }
-  .count { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 28px 0 6px; }
-  .box { background: #1a2129; border: 1px solid #2b3644; border-radius: 14px; min-width: 76px; padding: 14px 8px; }
-  .box .n { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .box .l { font-size: 11px; color: #8fa0ad; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
-  .pra { font-size: 17px; line-height: 1.55; margin-top: 14px; }
-  .pra b { color: #ffd43b; }
-  .bar { background: #1a2129; border: 1px solid #2b3644; border-radius: 999px; height: 22px; margin: 26px 0 6px; overflow: hidden; }
-  .bar > div { background: linear-gradient(90deg, #ffd43b, #ff922b); height: 100%; width: 0%; transition: width .6s; }
-  .barlabel { font-size: 13px; color: #8fa0ad; }
-  .stats { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 26px 0 4px; }
-  .stat { background: #1a2129; border: 1px solid #2b3644; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.45; max-width: 190px; }
-  .stat b { display: block; font-size: 20px; color: #ffd43b; }
-  button { cursor: pointer; border: 0; border-radius: 12px; font-weight: 800; font-size: 16px; padding: 15px 22px; margin-top: 22px; }
-  .btn-main { background: #ffd43b; color: #111; width: 100%; }
-  .btn-second { background: #2b3644; color: #f2f5f3; width: 100%; }
-  .msg { min-height: 28px; margin-top: 14px; font-size: 16px; line-height: 1.5; color: #ffd43b; }
-  .dayline { margin-top: 12px; font-size: 16px; line-height: 1.6; color: #dfe8ee; background: #1a2129; border: 1px solid #2b3644; border-radius: 12px; padding: 14px; display: none; }
-  .section { margin-top: 40px; }
-  .section h2 { font-size: 20px; margin-bottom: 6px; }
-  .section p { color: #aeb9c0; font-size: 14px; line-height: 1.5; }
-  footer { margin-top: 52px; border-top: 1px solid #2b3644; padding-top: 22px; color: #8fa0ad; font-size: 14px; line-height: 1.6; }
-  footer h3 { color: #f2f5f3; font-size: 17px; margin-bottom: 4px; }
-  footer a { display: inline-block; margin: 8px 5px 0; padding: 10px 18px; border-radius: 999px; background: #2b3644; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; }
-  footer a.ig { background: #ffd43b; color: #111; }
-  .done { display: none; font-size: 24px; font-weight: 800; color: #ffd43b; line-height: 1.4; margin-top: 20px; }
-  .tickerbar { background: #b3001b; color: #fff; overflow: hidden; white-space: nowrap; border-radius: 10px; margin: 30px 0 0; padding: 10px 0; font-weight: 700; font-size: 14px; }
-  .tickerbar .track { display: inline-block; padding-left: 100%; animation: tick 40s linear infinite; }
+  :root {
+    --pink: #ff5da2;
+    --pink2: #ff8ac2;
+    --blue: #38bdf8;
+    --blue2: #818cf8;
+    --bg: #060609;
+    --card: rgba(255,255,255,.04);
+    --line: rgba(255,255,255,.09);
+    --txt: #f4f4f8;
+    --mut: #9b9bb0;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg); color: var(--txt);
+    padding: 0 0 56px; text-align: center; overflow-x: hidden;
+    background-image:
+      radial-gradient(600px 400px at 15% -5%, rgba(255,93,162,.20), transparent 60%),
+      radial-gradient(700px 500px at 90% 10%, rgba(56,189,248,.16), transparent 60%),
+      radial-gradient(500px 500px at 50% 110%, rgba(129,140,248,.12), transparent 60%);
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 18px; }
+  .tickerbar { background: linear-gradient(90deg, #e11d78, #ff5da2, #38bdf8); color: #fff; overflow: hidden; white-space: nowrap; padding: 10px 0; font-weight: 800; font-size: 13px; letter-spacing: .4px; }
+  .tickerbar .track { display: inline-block; padding-left: 100%; animation: tick 45s linear infinite; }
   @keyframes tick { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-  .news { text-align: left; margin-top: 14px; }
-  .news a.item { display: block; background: #1a2129; border: 1px solid #2b3644; border-radius: 12px; padding: 13px 15px; margin-bottom: 10px; color: #f2f5f3; text-decoration: none; }
-  .news a.item:hover { border-color: #ffd43b; }
-  .news .t { font-size: 15px; line-height: 1.45; font-weight: 700; }
-  .news .m { font-size: 12px; color: #8fa0ad; margin-top: 4px; }
-  .news .profecia { color: #ffd43b; }
+  .tag { display: inline-block; margin-top: 38px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--pink2); font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+  h1 { font-size: clamp(38px, 9vw, 62px); line-height: 1.04; font-weight: 900; letter-spacing: -1px; margin: 20px 0 14px; }
+  h1 .p { background: linear-gradient(92deg, var(--pink), var(--pink2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 .b { background: linear-gradient(92deg, var(--blue), var(--blue2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: var(--mut); font-size: 17px; line-height: 1.55; max-width: 480px; margin: 0 auto; }
+  .count { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin: 34px 0 8px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 4px 13px; backdrop-filter: blur(6px); }
+  .box .n { font-size: clamp(26px, 7.5vw, 42px); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+  .box:nth-child(odd) .n { color: var(--pink2); text-shadow: 0 0 24px rgba(255,93,162,.45); }
+  .box:nth-child(even) .n { color: var(--blue); text-shadow: 0 0 24px rgba(56,189,248,.45); }
+  .box .l { font-size: 10px; color: var(--mut); text-transform: uppercase; letter-spacing: 1.6px; margin-top: 7px; font-weight: 700; }
+  .pra { font-size: 17px; line-height: 1.6; margin-top: 18px; color: #d9d9e6; }
+  .pra b.p { color: var(--pink2); } .pra b.b { color: var(--blue); }
+  .done { display: none; font-size: 24px; font-weight: 900; line-height: 1.4; margin-top: 20px; background: linear-gradient(92deg, var(--pink), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bar { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 999px; height: 14px; margin: 30px 0 8px; overflow: hidden; }
+  .bar > div { background: linear-gradient(90deg, var(--pink), var(--blue)); height: 100%; width: 0%; border-radius: 999px; transition: width .8s; box-shadow: 0 0 18px rgba(255,93,162,.55); }
+  .barlabel { font-size: 13px; color: var(--mut); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 26px 0 4px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 10px; font-size: 12.5px; line-height: 1.5; color: var(--mut); }
+  .stat b { display: block; font-size: 23px; color: var(--txt); margin-bottom: 3px; font-variant-numeric: tabular-nums; }
+  .section { margin-top: 46px; }
+  .section h2 { font-size: clamp(22px, 6vw, 28px); font-weight: 900; letter-spacing: -.5px; margin-bottom: 8px; }
+  .section p.desc { color: var(--mut); font-size: 14.5px; line-height: 1.55; max-width: 460px; margin: 0 auto; }
+  button { cursor: pointer; border: 0; border-radius: 16px; font-weight: 900; font-size: 16px; padding: 17px 22px; margin-top: 22px; width: 100%; letter-spacing: .3px; transition: transform .12s, box-shadow .12s; }
+  button:active { transform: scale(.98); }
+  .btn-main { background: linear-gradient(92deg, var(--pink), #ff7ac0); color: #fff; box-shadow: 0 10px 34px rgba(255,93,162,.35); }
+  .btn-second { background: linear-gradient(92deg, rgba(56,189,248,.16), rgba(129,140,248,.16)); color: var(--txt); border: 1px solid rgba(56,189,248,.35); }
+  .msg { min-height: 28px; margin-top: 15px; font-size: 15.5px; line-height: 1.55; color: var(--pink2); }
+  .dayline { margin-top: 14px; font-size: 16px; line-height: 1.6; color: #e8e8f4; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: none; text-align: left; }
+  .news { text-align: left; margin-top: 18px; }
+  .news a.item { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; color: var(--txt); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .news a.item:hover { border-color: rgba(255,93,162,.5); transform: translateY(-1px); }
+  .news .t { font-size: 15px; line-height: 1.5; font-weight: 700; }
+  .news .m { font-size: 12px; color: var(--mut); margin-top: 5px; }
+  .news .profecia { color: var(--pink2); }
+  footer { margin-top: 60px; border-top: 1px solid var(--line); padding-top: 26px; color: var(--mut); font-size: 14px; line-height: 1.6; }
+  footer h3 { color: var(--txt); font-size: 19px; font-weight: 900; margin: 16px 0 2px; }
+  footer a { display: inline-block; margin: 10px 5px 0; padding: 11px 19px; border-radius: 999px; background: linear-gradient(92deg, rgba(255,93,162,.18), rgba(56,189,248,.18)); border: 1px solid var(--line); color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; }
+  @media (max-width: 420px) {
+    .count { gap: 6px; }
+    .box { border-radius: 14px; padding: 13px 2px 11px; }
+    .stats { grid-template-columns: 1fr; }
+    .stat b { display: inline; margin-right: 6px; }
+  }
 </style>
 </head>
 <body>
+<div class="tickerbar"><span class="track" id="ticker">+++ ÚLTIMAS DO FIM DO EMPREGO +++ carregando as manchetes do apocalipse +++</span></div>
 <div class="wrap">
   <span class="tag">Site oficial da sua futura demissão</span>
-  <h1>Contagem regressiva pro <span class="hl">desemprego eterno</span></h1>
+  <h1>Cronômetro do <span class="p">desemprego</span> <span class="b">eterno</span></h1>
   <p class="sub">Os robôs estão chegando. A renda básica universal também. Falta só um pouquinho:</p>
 
   <div class="count">
@@ -63,7 +94,7 @@
     <div class="box"><div class="n" id="seg">0</div><div class="l">seg</div></div>
   </div>
 
-  <p class="pra">pra você ficar <b>desempregado compulsoriamente pelo resto da vida</b> e viver de <b>renda básica universal</b>.</p>
+  <p class="pra">pra você ficar <b class="p">desempregado compulsoriamente pelo resto da vida</b> e viver de <b class="b">renda básica universal</b>.</p>
 
   <div class="done" id="done">PARABÉNS. Você está oficialmente desempregado para sempre. A renda básica cai dia 5.</div>
 
@@ -76,12 +107,10 @@
     <div class="stat"><b id="reunioes">0</b>reuniões que podiam ser um e-mail</div>
   </div>
 
-  <div class="tickerbar"><span class="track" id="ticker">+++ ÚLTIMAS DO FIM DO EMPREGO +++ carregando as manchetes do apocalipse +++</span></div>
-
-  <div class="section" style="text-align:left;">
-    <h2 style="text-align:center;">Notícias do fim do emprego</h2>
-    <p style="text-align:center;">Atualiza sozinho, direto das manchetes reais de IA. Cada notícia dessas é um dia a menos de trabalho no mundo.</p>
-    <div class="news" id="news"><p style="color:#8fa0ad; font-size:14px;">Carregando o apocalipse...</p></div>
+  <div class="section">
+    <h2>Notícias do fim do emprego</h2>
+    <p class="desc">Atualiza sozinho, direto das manchetes reais de IA. Cada notícia dessas é um dia a menos de trabalho no mundo.</p>
+    <div class="news" id="news"><p style="color:#9b9bb0; font-size:14px;">Carregando o apocalipse...</p></div>
   </div>
 
   <div class="section">
@@ -91,19 +120,19 @@
 
   <div class="section">
     <h2>Simulador de vida em 2030</h2>
-    <p>Aperta o botão e vê como vai ser um dia qualquer da sua nova vida.</p>
+    <p class="desc">Aperta o botão e vê como vai ser um dia qualquer da sua nova vida.</p>
     <button class="btn-second" id="simula">SIMULAR UM DIA EM 2030</button>
     <div class="dayline" id="dayline"></div>
   </div>
 
   <footer>
     <div>Feito por humanos que ainda têm emprego (por enquanto).</div>
-    <h3 style="margin-top:16px;">Criadores</h3>
+    <h3>Criadores</h3>
     <div>Os culpados por esta página:</div>
-    <a class="ig" href="https://instagram.com/vitortimoteoprofile" target="_blank" rel="noopener">@vitortimoteoprofile</a>
-    <a class="ig" href="https://instagram.com/paulogarc1" target="_blank" rel="noopener">@paulogarc1</a>
-    <a class="ig" href="https://instagram.com/italo.luiiz" target="_blank" rel="noopener">@italo.luiiz</a>
-    <div style="margin-top:14px; font-size:12px;">Este site é uma piada. Qualquer semelhança com o seu futuro é mera previsão.</div>
+    <a href="https://instagram.com/vitortimoteoprofile" target="_blank" rel="noopener">@vitortimoteoprofile</a>
+    <a href="https://instagram.com/paulogarc1" target="_blank" rel="noopener">@paulogarc1</a>
+    <a href="https://instagram.com/italo.luiiz" target="_blank" rel="noopener">@italo.luiiz</a>
+    <div style="margin-top:16px; font-size:12px;">Este site é uma piada. Qualquer semelhança com o seu futuro é mera previsão.</div>
   </footer>
 </div>
 
