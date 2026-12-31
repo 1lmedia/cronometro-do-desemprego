@@ -61,6 +61,25 @@
   .pra { font-size: 17px; line-height: 1.6; margin-top: 18px; color: #d9d9e6; }
   .datechip { display: inline-block; margin-top: 20px; padding: 11px 20px; border-radius: 999px; font-size: 15px; color: var(--mut); background: var(--card); border: 1px solid var(--line); }
   .datechip b { color: var(--txt); font-size: 16px; }
+  a.tweet { display: block; max-width: 480px; margin: 20px auto 0; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; text-decoration: none; color: var(--txt); transition: border-color .2s, box-shadow .2s; }
+  a.tweet:hover { border-color: rgba(56,189,248,.55); box-shadow: 0 0 26px rgba(56,189,248,.16); }
+  .tweet .head { display: flex; gap: 11px; align-items: center; }
+  .tweet .avatar { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue2)); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 19px; color: #fff; }
+  .tweet .name { font-weight: 800; font-size: 15px; }
+  .tweet .handle { color: var(--mut); font-size: 13px; }
+  .tweet .text { margin-top: 11px; font-size: 16.5px; line-height: 1.5; }
+  .tweet .text span { color: var(--blue); }
+  .tl { text-align: left; max-width: 520px; margin: 26px auto 0; position: relative; }
+  .tl::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--blue), var(--pink)); border-radius: 2px; opacity: .55; }
+  .tl .ev { position: relative; padding: 0 0 17px 26px; }
+  .tl .ev::before { content: ""; position: absolute; left: 0; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--pink); }
+  .tl .ev:last-child::before { background: var(--pink); box-shadow: 0 0 14px rgba(255,93,162,.8); }
+  .tl .y { font-weight: 900; color: var(--pink2); font-size: 13.5px; letter-spacing: .6px; }
+  .tl .ev p { color: #d9d9e6; font-size: 15px; line-height: 1.55; margin-top: 2px; }
+  .letter { max-width: 520px; margin: 26px auto 0; text-align: left; font-size: 16.5px; line-height: 1.65; color: #e8e8f4; }
+  .letter p { margin-bottom: 14px; }
+  .letter .p { color: var(--pink2); font-weight: 800; }
+  .letter .b { color: var(--blue); font-weight: 800; }
   .pra b.p { color: var(--pink2); } .pra b.b { color: var(--blue); }
   .done { display: none; font-size: 24px; font-weight: 900; line-height: 1.4; margin-top: 20px; background: linear-gradient(92deg, var(--pink), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .bar { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 999px; height: 14px; margin: 30px 0 8px; overflow: hidden; }
@@ -140,8 +159,42 @@
   </div>
 
   <div class="section reveal">
+    <h2>Como a gente chegou aqui</h2>
+    <p class="desc">Tudo começou com um tuíte. Sem evento, sem palco, sem fogos.</p>
+    <a class="tweet" href="https://x.com/sama/status/1598038815599661056" target="_blank" rel="noopener">
+      <div class="head">
+        <div class="avatar">S</div>
+        <div>
+          <div class="name">Sam Altman</div>
+          <div class="handle">@sama · 30 de nov de 2022</div>
+        </div>
+      </div>
+      <div class="text">today we launched ChatGPT. try talking with it here: <span>chat.openai.com</span></div>
+    </a>
+    <p class="desc" style="margin-top:14px;">Cinco dias depois: 1 milhão de usuários. Ninguém percebeu que era o começo do fim.</p>
+
+    <div class="tl">
+      <div class="ev"><div class="y">2022</div><p>ChatGPT no ar. O mundo achou fofo. Seu emprego nem viu o que o atingiu.</p></div>
+      <div class="ev"><div class="y">2023</div><p>GPT-4 passa na OAB, em prova de medicina e no vestibular que você suou pra passar.</p></div>
+      <div class="ev"><div class="y">2023</div><p>Hollywood entra em greve contra a IA. Perdeu.</p></div>
+      <div class="ev"><div class="y">2024</div><p>IA ganha o Nobel de Química. Antes de você terminar a faculdade.</p></div>
+      <div class="ev"><div class="y">2024</div><p>Sora: a IA faz vídeo sozinha. Ator, câmera e editor num prompt só.</p></div>
+      <div class="ev"><div class="y">2025</div><p>Agentes de IA: ela cansou de responder pergunta e começou a trabalhar sozinha.</p></div>
+      <div class="ev"><div class="y">2026</div><p>Você, aqui, assistindo a um cronômetro.</p></div>
+      <div class="ev"><div class="y">2030</div><p>Renda básica, rede e cochilo. Fim do expediente. Pra sempre.</p></div>
+    </div>
+
+    <div class="letter">
+      <p>Entende uma coisa: <span class="p">a IA não é sua colega. É sua substituta em treinamento.</span></p>
+      <p>E nem adianta sonhar com plano B. O carro autônomo acabou com o Uber. Você vai sentir inveja do engenheiro da Unicamp que virou Uber, porque <span class="b">nem isso vai sobrar pra você</span>.</p>
+      <p>O roteiro é simples: a IA trabalha, o robô paga imposto e o governo te paga pra ficar quieto.</p>
+      <p>Então fica a pergunta: você está preparado pra bater punheta e viver do bolso do Elon Musk?</p>
+    </div>
+  </div>
+
+  <div class="section reveal">
     <h2>Notícias do fim do emprego</h2>
-    <p class="desc">Atualiza sozinho com manchetes reais de IA. Cada notícia nova é o seu emprego mais perto do fim.</p>
+    <p class="desc">Assiste em tempo real o que a IA está fazendo pra tomar o seu emprego. Atualiza sozinho, com manchetes reais.</p>
     <div class="livebar"><span class="dot"></span><span>AO VIVO · de olho no apocalipse · notícia nova pode cair a qualquer segundo · varredura em <b id="prox">10:00</b></span></div>
     <div class="scan" id="scan"><div></div></div>
     <div class="news" id="news"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
@@ -172,7 +225,7 @@
 
 <script>
   var TARGET = new Date("2030-01-01T00:00:00-03:00").getTime();
-  var START = new Date("2026-12-31T00:00:00-03:00").getTime();
+  var START = new Date("2022-11-30T00:00:00-03:00").getTime();
   var proximaVarredura = Date.now() + 600000;
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function tick() {
@@ -196,7 +249,7 @@
     document.getElementById("seg").textContent = pad(seg);
     var pct = Math.min(100, Math.max(0, (now - START) / (TARGET - START) * 100));
     document.getElementById("fill").style.width = pct.toFixed(4) + "%";
-    document.getElementById("barlabel").textContent = "Progresso rumo à liberdade: " + pct.toFixed(4) + "% (aguenta firme)";
+    document.getElementById("barlabel").textContent = "Do lançamento do ChatGPT ao fim do emprego: " + pct.toFixed(1) + "%" + (pct >= 50 ? " · já passamos da metade" : " · ainda não chegamos na metade");
     var diasTotais = Math.ceil(diff / 86400000);
     document.getElementById("segundas").textContent = Math.ceil(diasTotais / 7).toLocaleString("pt-BR");
     document.getElementById("cafes").textContent = (diasTotais * 2).toLocaleString("pt-BR");
