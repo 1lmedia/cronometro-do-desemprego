@@ -38,6 +38,15 @@
   footer a { display: inline-block; margin: 8px 5px 0; padding: 10px 18px; border-radius: 999px; background: #2b3644; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; }
   footer a.ig { background: #ffd43b; color: #111; }
   .done { display: none; font-size: 24px; font-weight: 800; color: #ffd43b; line-height: 1.4; margin-top: 20px; }
+  .tickerbar { background: #b3001b; color: #fff; overflow: hidden; white-space: nowrap; border-radius: 10px; margin: 30px 0 0; padding: 10px 0; font-weight: 700; font-size: 14px; }
+  .tickerbar .track { display: inline-block; padding-left: 100%; animation: tick 40s linear infinite; }
+  @keyframes tick { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+  .news { text-align: left; margin-top: 14px; }
+  .news a.item { display: block; background: #1a2129; border: 1px solid #2b3644; border-radius: 12px; padding: 13px 15px; margin-bottom: 10px; color: #f2f5f3; text-decoration: none; }
+  .news a.item:hover { border-color: #ffd43b; }
+  .news .t { font-size: 15px; line-height: 1.45; font-weight: 700; }
+  .news .m { font-size: 12px; color: #8fa0ad; margin-top: 4px; }
+  .news .profecia { color: #ffd43b; }
 </style>
 </head>
 <body>
@@ -65,6 +74,14 @@
     <div class="stat"><b id="segundas">0</b>segundas-feiras de trabalho que ainda faltam</div>
     <div class="stat"><b id="cafes">0</b>cafés de escritório que você ainda vai tomar</div>
     <div class="stat"><b id="reunioes">0</b>reuniões que podiam ser um e-mail</div>
+  </div>
+
+  <div class="tickerbar"><span class="track" id="ticker">+++ ÚLTIMAS DO FIM DO EMPREGO +++ carregando as manchetes do apocalipse +++</span></div>
+
+  <div class="section" style="text-align:left;">
+    <h2 style="text-align:center;">Notícias do fim do emprego</h2>
+    <p style="text-align:center;">Atualiza sozinho, direto das manchetes reais de IA. Cada notícia dessas é um dia a menos de trabalho no mundo.</p>
+    <div class="news" id="news"><p style="color:#8fa0ad; font-size:14px;">Carregando o apocalipse...</p></div>
   </div>
 
   <div class="section">
@@ -138,6 +155,57 @@
     var m = negadas[Math.floor(Math.random() * negadas.length)];
     document.getElementById("msg").textContent = m + " (Tentativas: " + tentativas + ". Todas negadas.)";
   });
+
+  var profecias = [
+    "IA resolve a hipótese de Riemann e pede demissão do próprio emprego de matemática",
+    "IA cura o câncer e já pergunta quando começa a renda básica dela",
+    "Robô é eleito funcionário do mês pela 37ª vez seguida",
+    "IA aprende a procrastinar e vira oficialmente humana",
+    "Último programador do mundo é visto alimentando pombos numa praça",
+    "Reunião de trabalho é cancelada para sempre: a IA resumiu tudo num e-mail"
+  ];
+  function tempoAtras(ts) {
+    var h = Math.floor((Date.now() - ts) / 3600000);
+    if (h < 1) return "agora há pouco";
+    if (h < 24) return "há " + h + "h";
+    return "há " + Math.floor(h / 24) + "d";
+  }
+  function dominio(url) {
+    try { return new URL(url).hostname.replace("www.", ""); } catch (e) { return "internet"; }
+  }
+  function carregaNoticias() {
+    var url = "https://hn.algolia.com/api/v1/search_by_date?query=artificial%20intelligence&tags=story&hitsPerPage=30";
+    fetch(url).then(function (r) { return r.json(); }).then(function (data) {
+      var hits = (data.hits || []).filter(function (h) { return h.title && h.url; }).slice(0, 8);
+      var box = document.getElementById("news");
+      if (!hits.length) throw new Error("vazio");
+      box.innerHTML = "";
+      hits.forEach(function (h) {
+        var a = document.createElement("a");
+        a.className = "item"; a.href = h.url; a.target = "_blank"; a.rel = "noopener";
+        var t = document.createElement("div"); t.className = "t"; t.textContent = h.title;
+        var m = document.createElement("div"); m.className = "m";
+        m.textContent = dominio(h.url) + " · " + tempoAtras(new Date(h.created_at).getTime());
+        a.appendChild(t); a.appendChild(m); box.appendChild(a);
+      });
+      var manchetes = hits.map(function (h) { return h.title; }).concat(profecias);
+      document.getElementById("ticker").textContent = "+++ ÚLTIMAS DO FIM DO EMPREGO +++ " + manchetes.join(" +++ ") + " +++ ";
+    }).catch(function () {
+      var box = document.getElementById("news");
+      box.innerHTML = "";
+      profecias.forEach(function (p) {
+        var d = document.createElement("a");
+        d.className = "item"; d.href = "#";
+        d.addEventListener("click", function (e) { e.preventDefault(); });
+        var t = document.createElement("div"); t.className = "t profecia"; t.textContent = p;
+        var m = document.createElement("div"); m.className = "m"; m.textContent = "profecia · ainda não aconteceu (ainda)";
+        d.appendChild(t); d.appendChild(m); box.appendChild(d);
+      });
+      document.getElementById("ticker").textContent = "+++ ÚLTIMAS DO FIM DO EMPREGO +++ " + profecias.join(" +++ ") + " +++ ";
+    });
+  }
+  carregaNoticias();
+  setInterval(carregaNoticias, 600000);
 
   var dias2030 = [
     "11h00: você acorda. Sem despertador, porque despertador agora é problema do robô.",
